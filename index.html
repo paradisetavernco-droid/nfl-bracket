@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playoff Challenge • Paradise Tavern</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3f5;color:#12253c;font:16px/1.5 system-ui,sans-serif}main,header>div,nav>div{max-width:1080px;margin:auto;padding:0 22px}header{background:#0a203a;color:white;border-bottom:5px solid #ff6a38}header>div,nav>div,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}header>div{padding-block:36px;background:repeating-linear-gradient(90deg,transparent 0 49px,#ffffff25 49px 51px) bottom/100% 15px no-repeat}
+nav{background:white}img{width:88px;display:block;margin:7px 0}b,small{font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font:italic 1000 clamp(34px,5vw,65px)/1.1 Arial,sans-serif;letter-spacing:-2px;text-transform:uppercase;margin:7px 0 12px}header b{color:#ffbe83}header p{color:#d8e5f5}#meter{min-width:100px;text-align:center;border:2px solid #688198;border-radius:50%;aspect-ratio:1;display:grid;place-content:center}#meter strong{font-size:26px}main{padding-bottom:52px}section,details{border:1px solid #d7dee7;border-radius:15px;background:white;padding:22px;margin-top:18px}details{padding:14px 20px}summary{cursor:pointer;font-weight:700}details p{margin-top:10px}#status{font-size:14px;font-weight:650;padding:14px 17px;margin-top:18px;background:#fff3db;border-left:4px solid #e78026;border-radius:6px}article{--color:#b6243a}article+article{--color:#1858af}article h2{color:var(--color);font-size:30px}article h3{font-size:17px;margin:20px 0 7px}small{color:#536579;letter-spacing:.7px}button,input{font:inherit;color:inherit;background:white;border:1px solid #c8d2df;border-radius:8px;min-height:49px;padding:10px;width:100%}button{cursor:pointer;font-weight:700}button:disabled{cursor:default;opacity:.58}button:enabled:hover{border-color:var(--color,#112941);box-shadow:0 1px 4px #15395a21}button[aria-pressed=true],#submit{background:var(--color,#102a49);color:white;border-color:transparent}button[aria-pressed=true]:after{content:' ✓'}button span{font-size:12px;opacity:.8;margin-right:7px}.pair,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.grid{gap:18px;margin:0}.pair button{text-align:left;font-size:15px}.pair button:disabled{font-size:14px}label{font-size:14px;font-weight:650;display:block;margin-top:12px}input{display:block;font-size:16px;margin-top:5px;font-weight:400}#final{border-top:5px solid #ef9c37}#final .pair button{text-align:center}#final h2{font-size:28px}#submit{margin-top:18px;font-size:18px}#message{font-weight:700;margin-top:12px;color:#983318}#message.ok{color:#126342}#note,.desc,details p{color:#475e74;font-size:14px}#note{margin-top:15px}#flag{background:#f3f5fa;padding:7px 12px;border-radius:6px}#receipt{display:none}#receipt:target{display:block}#trap{display:none}footer{margin:25px auto;text-align:center;font-size:13px;color:#46586a}
+@media(max-width:790px){.grid{grid-template-columns:1fr;gap:0}section{padding:16px}main,header>div,nav>div{padding-inline:13px}header>div{padding-block:24px}#meter{min-width:72px}#meter strong{font-size:19px}#meter small{font-size:10px}.pair{gap:6px}.pair button{padding:9px 6px;font-size:14px}nav b{font-size:10px}img{width:65px}h1{letter-spacing:-1px}header p{font-size:14px}.row{flex-wrap:wrap}article h2{font-size:24px}}
+select{display:block;width:100%;min-width:0;background:white;color:#102a49;border:1px solid #b5c5d5;font:inherit;font-size:16px;border-radius:8px;padding:11px 5px;margin-top:6px}
+#predictions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+#predictions label{min-width:0}
+#pending{border-top:4px solid #f6a24b}
+#pending .desc{margin-top:5px}
+</style></head><body>
+<nav><div><img src="logo.png" alt="Paradise Tavern"><b>Lone Tree, CO</b><b id="flag">Checking entries</b></div></nav>
+<header><div><div><b>2026 NFL season</b><h1>Playoff Challenge</h1><p>Start with Wild Card Weekend. Pick all 13 winners through Super Bowl LXI.</p></div><div id="meter"><strong id="count">0 / 13</strong><small>Picks</small></div></div></header>
+<main><noscript>Turn on JavaScript to make your picks.</noscript><p id="status" role="status"></p>
+<details><summary>How to play &amp; entry deadline</summary><p>Tap one winner per matchup. The No. 1 seed gets a bye and plays the surviving team with the largest seed number. The other two winners face each other. Changing a pick clears affected later rounds.</p><p>Entries open once Paradise Tavern confirms at least 10 of 14 seeds and sets the first kickoff time. If a team is pending, your pick follows that seed. Picks close 30 minutes before the first Wild Card kickoff. One final entry per phone number.</p></details>
+<form id="entry" hidden><section id="pending" hidden><h2>Predict the open seeds</h2><p class="desc">Choose a contender or leave the seed open. These predictions help you picture each matchup. Your game picks follow the seed even if another team qualifies.</p><div id="predictions"></div></section><div id="games" class="grid"></div>
+<section id="final"><div class="row"><h2>Super Bowl LXI</h2><small>Feb 14, 2027</small></div><p class="desc">Choose your champion and predict the final score.</p><div id="champ"></div>
+<div class="pair"><label>AFC score<input id="afc" required type="number" min="0" max="99" inputmode="numeric"></label><label>NFC score<input id="nfc" required type="number" min="0" max="99" inputmode="numeric"></label></div></section>
+<section><div id="contact"><h2>Your entry</h2><div class="pair"><label>First name<input id="first" autocomplete="given-name" required maxlength="50"></label><label>Last name<input id="last" autocomplete="family-name" required maxlength="50"></label></div>
+<label>Phone number<input id="phone" type="tel" placeholder="(303) 555-0123" required autocomplete="tel" maxlength="20"></label><input id="trap" tabindex="-1" autocomplete="off">
+<p id="note">Paradise Tavern uses your details to manage this challenge and contact you about your entry. Your phone number stays private. The server records submission time in Denver. Review your picks before submitting.</p></div>
+<button id="submit" disabled>Submit bracket</button><p role="status" id="message"></p></section></form>
+<footer>Paradise Tavern · Lone Tree, Colorado · Independent fan challenge</footer></main>
+<script>
+const endpoint='https://script.google.com/macros/s/AKfycbzfaSw4V4C1ftQUFEg91REKvRkyDKPE51D9xP3ROj1IomiQjqI17QVBekQzzTL-iGrEYQ/exec'
+const $=id=>document.getElementById(id), p=Array(13).fill(null)
+let seeds=[['Broncos','Bills','Ravens','Texans','Chargers','',''],['Eagles','Rams','Lions','Buccaneers','Packers','','']]
+const guesses=Array(14).fill('')
+let options=[[[],[],[],[],[],['Steelers','Dolphins','Bengals'],['Dolphins','Bengals','Steelers']],[[],[],[],[],[],['Seahawks','Vikings','49ers'],['Vikings','Seahawks','49ers']]]
+function drawSeeds(){
+ const list=$('predictions')
+ list.replaceChildren()
+ options.flat().forEach((teams,i)=>{
+  if(!teams.length)return
+  const label=document.createElement('label')
+  label.textContent=(i<7?'AFC':'NFC')+' • Seed '+(i%7+1)
+  const menu=document.createElement('select')
+  menu.add(new Option('Leave open',''))
+  for(const teamName of teams){
+   const option=new Option(teamName,teamName)
+   option.disabled=guesses.some((x,k)=>k!==i&&x.toLowerCase()===teamName.toLowerCase())
+   menu.add(option)
+  }
+  menu.value=guesses[i]
+  menu.onchange=()=>{
+   guesses[i]=menu.value
+   const j=i<7?0:6
+   p.fill(null,j,j+6);p[12]=null
+   message('Updated the matchups. Please review your '+(j?'NFC':'AFC')+' picks.')
+   drawSeeds();render()
+  }
+  label.append(menu);list.append(label)
+ })
+ $('pending').hidden=!list.childElementCount
+}
+let demo=false,open=false,locked=false,receipt='',timer,previous=''
+const team=(c,n)=>!n?'Winner pending':seeds[c][n-1]||guesses[c*7+n-1]||'Seed '+n+' · TBD'
+function pair(i,c,opts){
+ const disabled=locked||!opts.every(Boolean)
+ return '<div class="pair">'+opts.map((v,k)=>{
+ const sb=i===12,side=sb?k:c,num=sb?p[k?11:5]:v
+ return '<button type="button" data-i="'+i+'" data-v="'+v+'" aria-pressed="'+(p[i]===v&&!!v)+'" '+(disabled||!num?'disabled':'')+'><span>'+(sb?(k?'NFC':'AFC'):num?'#'+num:'')+'</span>'+team(side,num)+'</button>'
+ }).join('')+'</div>'
+}
+function render(){
+ $('games').innerHTML=['AFC','NFC'].map((conf,c)=>{
+ const j=6*c,w=p.slice(j,j+3).sort((a,b)=>a-b),ready=w.every(Boolean)
+ return '<article><section><div class="row"><h2>'+conf+'</h2><small>Bye · #1 '+team(c,1)+'</small></div><h3>Wild Card &nbsp; <small>Jan 16–18</small></h3>'+[[2,7],[3,6],[4,5]].map((o,k)=>pair(j+k,c,o)).join('')+'<h3>Divisional &nbsp; <small>Jan 23–24</small></h3>'+pair(j+3,c,[1,ready?w[2]:null])+pair(j+4,c,ready?w.slice(0,2):[null,null])+'<h3>'+conf+' Championship &nbsp; <small>Jan 31</small></h3>'+pair(j+5,c,p.slice(j+3,j+5))+'</section></article>'
+ }).join('')
+ $('champ').innerHTML=pair(12,0,p[5]&&p[11]?['A','N']:[null,null])
+ let n=p.filter(Boolean).length
+ $('count').textContent=n+' / 13'
+ $('submit').disabled=locked||n!==13||(!demo&&!open)
+ $('submit').textContent=locked?'Entry received':demo?'See my practice result':open?'Submit final bracket':'Entries closed'
+}
+$('entry').onclick=e=>{
+ const btn=e.target.closest('[data-i]')
+ if(!btn||locked)return
+ const i=+btn.dataset.i,v=i===12?btn.dataset.v:+btn.dataset.v
+ if(p[i]===v)return
+ p[i]=v
+ if(i<12){const j=i-i%6;if(i-j<3)p[j+3]=p[j+4]=null;if(i-j<5)p[j+5]=null;p[12]=null}
+ message('')
+ render()
+ document.querySelector('[data-i="'+i+'"][data-v="'+v+'"]').focus({preventScroll:true})
+}
+function message(s,ok=false){$('message').className=ok?'ok':'';$('message').textContent=s}
+$('entry').onsubmit=async e=>{
+ e.preventDefault()
+ if(locked||p.includes(null)||(!demo&&!open))return
+ const first=$('first').value.trim(),last=$('last').value.trim(),phone=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),afc=+$('afc').value,nfc=+$('nfc').value
+ if(!demo&&(![first,last].every(x=>/^\p{L}[\p{L}\p{M} .’'-]{0,49}$/u.test(x))||phone.length!==10))return message('Enter both names and a 10-digit phone number.')
+ if(afc===nfc||(p[12]==='A')!==(afc>nfc))return message('Make sure your champion has the higher score.')
+ if(demo){
+  const c=p[12]==='A'?0:1
+  return message('Your practice champion: '+team(c,p[c?11:5])+' • '+Math.max(afc,nfc)+'–'+Math.min(afc,nfc)+'. No entry submitted.',true)
+ }
+ const payload=JSON.stringify({first,last,phone,p,guesses,afc,nfc})
+ if(payload!==previous)receipt=''
+ previous=payload
+ receipt=receipt||'r'+crypto.randomUUID().replaceAll('-','')
+ const body=JSON.stringify({first,last,phone,afc,nfc,p,receipt,guesses,version:JSON.stringify([seeds,options]),trap:$('trap').value})
+ $('entry').inert=true;message('Submitting…')
+ try{
+ const r=await (await fetch(endpoint,{method:'POST',body,credentials:'omit'})).json()
+ if(r.error)return message(r.error)
+ if(!r.stamp)throw Error()
+ locked=true;render();document.querySelectorAll('input,select').forEach(x=>x.disabled=true)
+ message('Entry received • '+r.stamp+' • Receipt '+receipt.slice(-10).toUpperCase(),true)
+ }catch{message('Submission unconfirmed. Retry with the same details.')}
+ finally{$('entry').inert=false}
+}
+function practice(info){
+ demo=true
+ $('flag').textContent='Practice only'
+ $('status').textContent=info
+ $('contact').hidden=true
+ $('contact').querySelectorAll('input').forEach(el=>el.disabled=true)
+ $('entry').hidden=false
+ drawSeeds();render()
+}
+async function start(){
+ $('status').textContent='Checking playoff seeds and registration…'
+ const cancel=new AbortController()
+ const timeout=setTimeout(()=>cancel.abort(),30000)
+ try{
+ const s=await (await fetch(endpoint+'?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:cancel.signal})).json()
+ if(s.seeds.flat().length!==14||!s.seeds.flat().every(x=>/^[a-zA-Z0-9 .'-]{0,35}$/.test(x)))throw Error()
+ const date=s.close?new Date(s.close).toLocaleString('en-US',{timeZone:'America/Denver',dateStyle:'medium',timeStyle:'short'})+' MT':''
+ const count=s.seeds.flat().filter(Boolean).length
+ const base=performance.now()
+ if(!s.open){
+  if(s.close&&s.now>=s.close){$('flag').textContent='Closed';$('status').textContent='Entries closed '+date+'.';return}
+  practice('Registration is not open yet. Try the sample bracket below. Practice picks are not submitted.'+(date?' Entry deadline: '+date+'.':''))
+  return
+ }
+ seeds=s.seeds;options=s.options;drawSeeds()
+ $('entry').hidden=false
+ $('status').textContent=count+' of 14 seeds confirmed • Submit by '+date
+ $('flag').textContent='Entries open'
+ function tick(){
+  open=s.close-s.now>performance.now()-base
+  if(!open){
+   $('flag').textContent='Closed'
+   $('status').textContent='Entries closed '+date+'.'
+   $('submit').disabled=true
+   $('submit').textContent=locked?'Entry received':'Entries closed'
+   clearInterval(timer)
+  }
+ }
+ timer=setInterval(tick,1000);tick();render()
+ }catch{
+  practice('Registration status is unavailable. Refresh to check again. Sample teams only. No entries will be sent.')
+ }finally{clearTimeout(timeout)}
+}
+start()
+</script></body></html>
